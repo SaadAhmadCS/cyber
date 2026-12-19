@@ -1,0 +1,11 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.pytest-data/
+backend/data/
+node_modules/
+frontend/.next/
+*.db

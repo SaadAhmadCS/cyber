@@ -1,0 +1,438 @@
+{
+  "targets": [
+    {
+      "target": "VulnShop (test app)",
+      "url": "http://127.0.0.1:42151/",
+      "status": "completed",
+      "note": "complete ground truth; unexpected = false positives",
+      "requests": 72,
+      "pages": 8,
+      "injection_points": 5,
+      "time_mean_s": 3.81,
+      "time_runs_s": [
+        3.81,
+        3.81,
+        3.81
+      ],
+      "findings_total": 21,
+      "counts": {
+        "critical": 2,
+        "high": 4,
+        "medium": 7,
+        "low": 6,
+        "info": 2
+      },
+      "score": 0,
+      "grade": "F",
+      "expected": 19,
+      "detected": 19,
+      "missed": [],
+      "recall": 1.0,
+      "unexpected": [],
+      "detected_list": [
+        {
+          "check_id": "sqli.error_based",
+          "path": "/search",
+          "parameter": "q",
+          "why": "planted flaw"
+        },
+        {
+          "check_id": "sqli.error_based",
+          "path": "/product",
+          "parameter": "id",
+          "why": "planted flaw"
+        },
+        {
+          "check_id": "xss.reflected",
+          "path": "/search",
+          "parameter": "q",
+          "why": "planted flaw"
+        },
+        {
+          "check_id": "xss.reflected",
+          "path": "/greet",
+          "parameter": "name",
+          "why": "planted flaw"
+        },
+        {
+          "check_id": "exposure.env",
+          "path": null,
+          "parameter": null,
+          "why": "planted flaw"
+        },
+        {
+          "check_id": "exposure.git",
+          "path": null,
+          "parameter": null,
+          "why": "planted flaw"
+        },
+        {
+          "check_id": "exposure.dir_listing",
+          "path": "/backup/",
+          "parameter": null,
+          "why": "planted flaw"
+        },
+        {
+          "check_id": "exposure.api_docs",
+          "path": null,
+          "parameter": null,
+          "why": "planted flaw"
+        },
+        {
+          "check_id": "exposure.backup",
+          "path": null,
+          "parameter": null,
+          "why": "planted flaw"
+        },
+        {
+          "check_id": "errors.stack_trace",
+          "path": null,
+          "parameter": null,
+          "why": "planted flaw"
+        },
+        {
+          "check_id": "cors.reflected_credentials",
+          "path": null,
+          "parameter": null,
+          "why": "planted flaw"
+        },
+        {
+          "check_id": "cookies.httponly",
+          "path": null,
+          "parameter": "sessionid",
+          "why": "planted flaw"
+        },
+        {
+          "check_id": "cookies.samesite",
+          "path": null,
+          "parameter": "sessionid",
+          "why": "planted flaw"
+        },
+        {
+          "check_id": "headers.csp_missing",
+          "path": null,
+          "parameter": null,
+          "why": "planted flaw"
+        },
+        {
+          "check_id": "headers.clickjacking",
+          "path": null,
+          "parameter": null,
+          "why": "planted flaw"
+        },
+        {
+          "check_id": "headers.nosniff_missing",
+          "path": null,
+          "parameter": null,
+          "why": "planted flaw"
+        },
+        {
+          "check_id": "headers.referrer_policy",
+          "path": null,
+          "parameter": null,
+          "why": "planted flaw"
+        },
+        {
+          "check_id": "info.banner_server",
+          "path": null,
+          "parameter": null,
+          "why": "planted flaw"
+        },
+        {
+          "check_id": "info.banner_x_powered_by",
+          "path": null,
+          "parameter": null,
+          "why": "planted flaw"
+        }
+      ],
+      "false_positives": 0,
+      "precision": 1.0,
+      "safe_endpoint_false_positives": 0,
+      "destructive_link_visited": false
+    },
+    {
+      "target": "SafeShop (hardened app)",
+      "url": "http://127.0.0.1:36855/",
+      "status": "completed",
+      "note": "secure implementation; every medium+ finding is a false positive",
+      "requests": 59,
+      "pages": 5,
+      "injection_points": 3,
+      "time_mean_s": 2.94,
+      "time_runs_s": [
+        2.94,
+        2.94,
+        2.94
+      ],
+      "findings_total": 1,
+      "counts": {
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 0,
+        "info": 1
+      },
+      "score": 100,
+      "grade": "A",
+      "expected": 0,
+      "detected": 0,
+      "missed": [],
+      "recall": null,
+      "unexpected": [],
+      "detected_list": [],
+      "false_positives": 0
+    },
+    {
+      "target": "OWASP Juice Shop",
+      "url": "http://127.0.0.1:3001/",
+      "status": "completed",
+      "note": "scored against documented in-scope flaws",
+      "requests": 78,
+      "pages": 16,
+      "injection_points": 3,
+      "time_mean_s": 4.27,
+      "time_runs_s": [
+        4.28,
+        4.26,
+        4.25
+      ],
+      "findings_total": 10,
+      "counts": {
+        "critical": 1,
+        "high": 0,
+        "medium": 4,
+        "low": 3,
+        "info": 2
+      },
+      "score": 34,
+      "grade": "F",
+      "expected": 6,
+      "detected": 6,
+      "missed": [],
+      "recall": 1.0,
+      "unexpected": [
+        {
+          "check_id": "exposure.api_docs",
+          "severity": "low",
+          "url": "http://127.0.0.1:3001/api-docs/",
+          "parameter": null
+        },
+        {
+          "check_id": "headers.referrer_policy",
+          "severity": "low",
+          "url": "http://127.0.0.1:3001/",
+          "parameter": null
+        }
+      ],
+      "detected_list": [
+        {
+          "check_id": "sqli.error_based",
+          "path": "/rest/products/search",
+          "parameter": "q",
+          "why": "Juice Shop challenge: login/search SQL injection"
+        },
+        {
+          "check_id": "exposure.dir_listing",
+          "path": "/ftp",
+          "parameter": null,
+          "why": "Juice Shop challenge: confidential document in /ftp"
+        },
+        {
+          "check_id": "exposure.metrics",
+          "path": null,
+          "parameter": null,
+          "why": "Juice Shop challenge: exposed Prometheus metrics"
+        },
+        {
+          "check_id": "errors.stack_trace",
+          "path": null,
+          "parameter": null,
+          "why": "Juice Shop challenge: error handling leaks stack traces"
+        },
+        {
+          "check_id": "headers.csp_missing",
+          "path": null,
+          "parameter": null,
+          "why": "No Content-Security-Policy on the app"
+        },
+        {
+          "check_id": "cors.wildcard",
+          "path": null,
+          "parameter": null,
+          "why": "API answers with Access-Control-Allow-Origin: *"
+        }
+      ],
+      "out_of_scope": [
+        "DOM-based XSS in the Angular search page",
+        "Broken authentication / access control challenges",
+        "Business-logic flaws (e.g. negative basket quantities)"
+      ],
+      "reviewed_true": [
+        {
+          "check_id": "exposure.api_docs",
+          "severity": "low",
+          "url": "http://127.0.0.1:3001/api-docs/",
+          "parameter": null,
+          "evidence": "GET /api-docs/ returns the Swagger UI page"
+        },
+        {
+          "check_id": "headers.referrer_policy",
+          "severity": "low",
+          "url": "http://127.0.0.1:3001/",
+          "parameter": null,
+          "evidence": "No Referrer-Policy header on GET /"
+        }
+      ],
+      "false_positives": 0
+    },
+    {
+      "target": "DVWA (security=low, logged in)",
+      "url": "http://127.0.0.1:8081/",
+      "status": "completed",
+      "note": "scored against documented in-scope flaws",
+      "requests": 109,
+      "pages": 33,
+      "injection_points": 14,
+      "time_mean_s": 6.27,
+      "time_runs_s": [
+        6.29,
+        6.22,
+        6.29
+      ],
+      "findings_total": 15,
+      "counts": {
+        "critical": 1,
+        "high": 1,
+        "medium": 7,
+        "low": 4,
+        "info": 2
+      },
+      "score": 0,
+      "grade": "F",
+      "expected": 8,
+      "detected": 8,
+      "missed": [],
+      "recall": 1.0,
+      "unexpected": [
+        {
+          "check_id": "cookies.httponly",
+          "severity": "medium",
+          "url": "http://127.0.0.1:8081/login.php",
+          "parameter": "PHPSESSID"
+        },
+        {
+          "check_id": "cookies.samesite",
+          "severity": "low",
+          "url": "http://127.0.0.1:8081/login.php",
+          "parameter": "PHPSESSID"
+        },
+        {
+          "check_id": "headers.nosniff_missing",
+          "severity": "low",
+          "url": "http://127.0.0.1:8081/",
+          "parameter": null
+        },
+        {
+          "check_id": "headers.referrer_policy",
+          "severity": "low",
+          "url": "http://127.0.0.1:8081/",
+          "parameter": null
+        }
+      ],
+      "detected_list": [
+        {
+          "check_id": "sqli.error_based",
+          "path": "/vulnerabilities/sqli/",
+          "parameter": "id",
+          "why": "DVWA module: SQL Injection (low)"
+        },
+        {
+          "check_id": "xss.reflected",
+          "path": "/vulnerabilities/xss_r/",
+          "parameter": "name",
+          "why": "DVWA module: Reflected XSS (low)"
+        },
+        {
+          "check_id": "exposure.config_backup",
+          "path": null,
+          "parameter": null,
+          "why": "Backup of config.inc.php with DB credentials"
+        },
+        {
+          "check_id": "exposure.dir_listing",
+          "path": null,
+          "parameter": null,
+          "why": "Apache directory listing enabled"
+        },
+        {
+          "check_id": "exposure.phpinfo",
+          "path": null,
+          "parameter": null,
+          "why": "phpinfo() page exposed"
+        },
+        {
+          "check_id": "headers.csp_missing",
+          "path": null,
+          "parameter": null,
+          "why": "No Content-Security-Policy"
+        },
+        {
+          "check_id": "headers.clickjacking",
+          "path": null,
+          "parameter": null,
+          "why": "No X-Frame-Options / frame-ancestors"
+        },
+        {
+          "check_id": "info.banner_server",
+          "path": null,
+          "parameter": null,
+          "why": "Apache version disclosed in Server header"
+        }
+      ],
+      "out_of_scope": [
+        "Blind SQL injection (sqli_blind)",
+        "Stored and DOM XSS",
+        "Command injection, file upload, file inclusion, CSRF and brute force modules (need exploitation, excluded by design)"
+      ],
+      "reviewed_true": [
+        {
+          "check_id": "cookies.httponly",
+          "severity": "medium",
+          "url": "http://127.0.0.1:8081/login.php",
+          "parameter": "PHPSESSID",
+          "evidence": "Set-Cookie: PHPSESSID=...; path=/ (no HttpOnly)"
+        },
+        {
+          "check_id": "cookies.samesite",
+          "severity": "low",
+          "url": "http://127.0.0.1:8081/login.php",
+          "parameter": "PHPSESSID",
+          "evidence": "Set-Cookie: PHPSESSID=...; path=/ (no SameSite)"
+        },
+        {
+          "check_id": "headers.nosniff_missing",
+          "severity": "low",
+          "url": "http://127.0.0.1:8081/",
+          "parameter": null,
+          "evidence": "No X-Content-Type-Options header"
+        },
+        {
+          "check_id": "headers.referrer_policy",
+          "severity": "low",
+          "url": "http://127.0.0.1:8081/",
+          "parameter": null,
+          "evidence": "No Referrer-Policy header"
+        }
+      ],
+      "false_positives": 0
+    }
+  ],
+  "snippets": {
+    "unique_snippets": 183,
+    "totals": {
+      "not-machine-checked": 75,
+      "valid": 105,
+      "skipped-jsx": 3
+    }
+  }
+}

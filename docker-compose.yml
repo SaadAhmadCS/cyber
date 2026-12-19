@@ -1,0 +1,73 @@
+# SecuriPulse lab: dashboard + API + three deliberately vulnerable targets.
+#
+#   docker compose up --build        then open http://localhost:3000
+#
+# The vulnerable apps sit on an internal network with no internet access.
+# Juice Shop and DVWA are also published on 127.0.0.1 only (never on your LAN)
+# so you can open them in your own browser during the demo.
+
+name: securipulse
+
+services:
+  backend:
+    build: ./backend
+    image: securipulse-backend
+    environment:
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      SECURIPULSE_GEMINI_MODEL: ${SECURIPULSE_GEMINI_MODEL:-gemini-2.5-flash}
+      SECURIPULSE_DATABASE_URL: ${SECURIPULSE_DATABASE_URL:-}
+      SECURIPULSE_CORS_ORIGINS: http://localhost:3000,http://127.0.0.1:3000
+    volumes:
+      - scan-data:/data
+    ports:
+      - "127.0.0.1:8000:8000"
+    networks: [web, lab]
+    depends_on: [vulnapp, hardenedapp]
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:8000
+    image: securipulse-frontend
+    ports:
+      - "127.0.0.1:3000:3000"
+    networks: [web]
+    depends_on: [backend]
+
+  # ---------------- intentionally vulnerable lab targets ----------------
+  juice-shop:
+    image: bkimminich/juice-shop:latest
+    ports:
+      - "127.0.0.1:3001:3000"
+    networks: [lab, web]
+
+  dvwa:
+    image: vulnerables/web-dvwa:latest
+    ports:
+      - "127.0.0.1:8081:80"
+    networks: [lab, web]
+
+  vulnapp:
+    build: ./backend
+    image: securipulse-backend
+    command: ["python", "-m", "tests.targets.vulnapp", "--host", "0.0.0.0", "--port", "5000"]
+    healthcheck:
+      disable: true
+    networks: [lab]
+
+  hardenedapp:
+    build: ./backend
+    image: securipulse-backend
+    command: ["python", "-m", "tests.targets.hardened", "--host", "0.0.0.0", "--port", "5000"]
+    healthcheck:
+      disable: true
+    networks: [lab]
+
+networks:
+  web: {}
+  lab:
+    internal: true
+
+volumes:
+  scan-data: {}

@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "securipulse"
+version = "1.0.0"
+description = "Automated web & API vulnerability scanner with CVSS v3.1 scoring and AI-driven remediation"
+authors = [{ name = "Saad Ahmad (SP24-BCS-052)" }]
+readme = "../README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.115,<1", "uvicorn[standard]>=0.30", "aiohttp>=3.10,<4", "beautifulsoup4>=4.12",
+  "SQLAlchemy>=2.0,<3", "pydantic>=2.7,<3", "reportlab>=4.2", "dnspython>=2.6", "httpx>=0.27",
+  "google-genai>=1.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-asyncio>=0.23", "Flask>=3.0", "python-docx>=1.1", "python-pptx>=1.0"]
+postgres = ["psycopg[binary]>=3.2"]
+
+[project.scripts]
+securipulse = "securipulse.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["securipulse*"]

@@ -1,0 +1,6 @@
+-r requirements.txt
+pytest>=8
+pytest-asyncio>=0.23
+Flask>=3.0               # local vulnerable / hardened test apps
+python-docx>=1.1         # builds docs/paper/SecuriPulse_IEEE_Paper.docx
+python-pptx>=1.0         # builds docs/slides/SecuriPulse_Viva.pptx

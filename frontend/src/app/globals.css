@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #05080d;
+  --color-bg: #070b12;
+  --color-panel: #0d131d;
+  --color-panel2: #121a27;
+  --color-fg: #e6edf3;
+  --color-muted: #8b95a7;
+  --color-accent: #2ee6a6;
+  --color-cyan: #4cc9f0;
+  --color-amber: #ffd166;
+  --color-danger: #ff4d6d;
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-fg);
+  background-image:
+    radial-gradient(1200px 600px at 85% -10%, rgba(46, 230, 166, 0.08), transparent 60%),
+    radial-gradient(900px 500px at -10% 10%, rgba(76, 201, 240, 0.06), transparent 60%),
+    linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+  background-size: auto, auto, 44px 44px, 44px 44px;
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+::selection {
+  background: rgba(46, 230, 166, 0.3);
+}
+
+pre, code {
+  font-family: var(--font-mono);
+}
+
+.scrollbar-thin::-webkit-scrollbar { width: 8px; height: 8px; }
+.scrollbar-thin::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.12); border-radius: 8px; }
+
+@keyframes scanline {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(300%); }
+}
+.animate-scanline { animation: scanline 1.6s linear infinite; }

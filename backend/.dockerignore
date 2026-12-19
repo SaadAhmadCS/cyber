@@ -1,0 +1,7 @@
+data/
+.pytest-data/
+.pytest_cache/
+**/__pycache__/
+benchmarks/results/
+*.pyc
+.env

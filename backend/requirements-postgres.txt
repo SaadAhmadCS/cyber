@@ -1,0 +1,2 @@
+-r requirements.txt
+psycopg[binary]>=3.2     # SECURIPULSE_DATABASE_URL=postgresql+psycopg://user:pass@host:5432/db (Supabase works too)
